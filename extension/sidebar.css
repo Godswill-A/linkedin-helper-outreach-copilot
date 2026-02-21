@@ -1,0 +1,204 @@
+/* LinkedIn Helper — Injected Sidebar Overlay (UI-only) */
+
+:root {
+  --lih-z: 2147483647;
+  --lih-bg: #ffffff;
+  --lih-border: rgba(0,0,0,0.12);
+  --lih-text: rgba(0,0,0,0.9);
+  --lih-muted: rgba(0,0,0,0.6);
+  --lih-soft: rgba(0,0,0,0.06);
+  --lih-radius: 14px;
+  --lih-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  --lih-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* Root container */
+#lih-sidebar-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 460px; /* Wider layout */
+  max-width: min(520px, 92vw);
+  background: var(--lih-bg);
+  border-left: 1px solid var(--lih-border);
+  box-shadow: var(--lih-shadow);
+  z-index: var(--lih-z);
+  transform: translateX(110%);
+  transition: transform 160ms ease-out;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--lih-font);
+  color: var(--lih-text);
+}
+
+/* Open state */
+#lih-sidebar-root.lih-open {
+  transform: translateX(0);
+}
+
+/* Header */
+.lih-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px 16px;
+  border-bottom: 1px solid var(--lih-border);
+}
+
+.lih-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lih-title h2 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.lih-title p {
+  font-size: 12px;
+  margin: 0;
+  color: var(--lih-muted);
+}
+
+/* Close button */
+.lih-close {
+  border: 0;
+  background: transparent;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lih-close:hover {
+  background: var(--lih-soft);
+}
+
+.lih-close:active {
+  transform: scale(0.98);
+}
+
+.lih-close svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+}
+
+/* Body */
+.lih-body {
+  padding: 14px 16px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Section card */
+.lih-card {
+  border: 1px solid var(--lih-border);
+  border-radius: var(--lih-radius);
+  background: #fff;
+  padding: 12px;
+}
+
+.lih-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--lih-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Extracted post text */
+#lih-post-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Controls */
+.lih-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Tone selector */
+.lih-label {
+  font-size: 12px;
+  color: var(--lih-muted);
+  font-weight: 600;
+}
+
+#lih-tone {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--lih-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  background: #fff;
+  color: var(--lih-text);
+  min-width: 220px;
+  flex: 1;
+  outline: none;
+}
+
+#lih-tone:focus {
+  border-color: rgba(10,102,194,0.65);
+  box-shadow: 0 0 0 3px rgba(10,102,194,0.15);
+}
+
+/* Primary button */
+#lih-generate {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgb(10,102,194); /* LinkedIn blue */
+  color: #fff;
+  white-space: nowrap;
+}
+
+#lih-generate:hover {
+  filter: brightness(0.98);
+}
+
+#lih-generate:active {
+  transform: scale(0.99);
+}
+
+/* Suggestions placeholder */
+#lih-output {
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  margin: 0;
+  color: var(--lih-text);
+}
+
+.lih-hint {
+  font-size: 12px;
+  color: var(--lih-muted);
+  margin: 0;
+}
+
+/* Small screens: a touch narrower */
+@media (max-width: 520px) {
+  #lih-sidebar-root {
+    width: 92vw;
+  }
+}

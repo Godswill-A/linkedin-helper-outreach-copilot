@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Helper",
+ "version": "0.4.0",
+  "description": "Generate thoughtful LinkedIn comment suggestions",
+  "permissions": ["storage", "tabs", "identity"],
+ "host_permissions": [
+  "https://www.linkedin.com/*",
+  "https://linkedinhelper.lovable.app/*"
+],
+  "action": {
+    "default_title": "LinkedIn Helper"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+"content_scripts": [
+  {
+    "matches": ["https://www.linkedin.com/*"],
+    "js": [
+      "vsc/core.js",
+      "vsc/auth.js",
+      "vsc/dom.js",
+      "vsc/extract.js",
+      "vsc/inject.js",
+      "vsc/overlay.js",
+      "vsc/comment-insert.js",
+      "vsc/bootstrap.js"
+    ],
+    "run_at": "document_idle"
+  },
+  {
+    "matches": ["https://linkedinhelper.lovable.app/*"],
+    "js": ["vsc/web-bridge.js"],
+    "run_at": "document_start"
+  }
+],
+  "web_accessible_resources": [
+    {
+      "resources": ["auth.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
